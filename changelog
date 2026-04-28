@@ -1,0 +1,24 @@
+# Changelog — dotnet-agents
+
+## [1.0.0] — 2026-04-27
+
+### Structure
+- Agent repository with global installation per AI tool
+- Supported tools: Claude Code, OpenCode, Gemini CLI, Qwen Code
+- Agents installed at `~/.<tool>/agents/<name>.md`
+- Each tool's root file auto-generated/updated with `@imports`
+
+### Installer
+- Single-file install: run `install.sh` anywhere — clones repo automatically if `agents/` not found locally
+- Version comparison per agent per tool: update / reinstall / downgrade / skip
+- Auto-backup before any overwrite
+- Temp clone cleaned up automatically on exit
+- Idempotent: safe to run multiple times
+
+### Agents
+- **blake** `v1.0.0` — Senior Frontend Developer · Blazor Specialist
+
+### How to add a new agent
+1. Create `agents/<name>.md` following the `blake.md` template
+2. Set `agent-version: x.y.z` on line 3
+3. Run `./install.sh`
